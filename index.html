@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Daily Ledger — World News</title>
+  <meta name="description" content="A demonstration news homepage with world, business, technology and politics coverage.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="utility-bar">
+      <div class="wrap utility-inner">
+        <p class="utility-live"><span class="pulse" aria-hidden="true"></span><span data-t="utility.live">Live updates</span></p>
+        <div class="utility-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+          </div>
+          <button type="button" id="themeToggle" class="icon-btn" data-t-aria="theme.label.dark" aria-label="Switch to dark mode">
+            <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+            <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="#top">The Daily Ledger</a>
+        <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mainNav" data-t-aria="menu.label" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+          <ul>
+            <li><a href="#world" data-t="nav.world">World</a></li>
+            <li><a href="#business" data-t="nav.business">Business</a></li>
+            <li><a href="#technology" data-t="nav.technology">Technology</a></li>
+            <li><a href="#politics" data-t="nav.politics">Politics</a></li>
+            <li><a href="#latest" data-t="nav.latest">Latest</a></li>
+          </ul>
+        </nav>
+        <form class="search" role="search" id="searchForm">
+          <input type="search" id="searchInput" placeholder="Search stories" data-t-placeholder="search.placeholder" aria-label="Search stories" autocomplete="off">
+          <button type="submit" class="icon-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+        <button type="button" class="btn btn-primary js-subscribe" data-t="subscribe">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="tickbar">
+      <div class="wrap tick-inner">
+        <span class="tick-label" data-t="breaking.label">Breaking</span>
+        <div class="tick-track" id="tickTrack"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" id="top" aria-label="Top stories">
+        <div class="hero-lead" id="heroLead"></div>
+        <div class="hero-side" id="heroSide"></div>
+      </section>
+
+      <section class="section" id="world">
+        <header class="section-head">
+          <h2 data-t="cat.world">World</h2>
+          <span class="section-count" data-count="world"></span>
+        </header>
+        <div class="card-grid" id="worldGrid"></div>
+      </section>
+
+      <section class="section" id="business">
+        <header class="section-head">
+          <h2 data-t="cat.business">Business</h2>
+          <span class="section-count" data-count="business"></span>
+        </header>
+        <div class="card-grid" id="businessGrid"></div>
+      </section>
+
+      <section class="section" id="technology">
+        <header class="section-head">
+          <h2 data-t="cat.technology">Technology</h2>
+          <span class="section-count" data-count="technology"></span>
+        </header>
+        <div class="card-grid" id="technologyGrid"></div>
+      </section>
+
+      <section class="section" id="politics">
+        <header class="section-head">
+          <h2 data-t="cat.politics">Politics</h2>
+          <span class="section-count" data-count="politics"></span>
+        </header>
+        <div class="card-grid" id="politicsGrid"></div>
+      </section>
+
+      <section class="section" id="latest">
+        <header class="section-head latest-head">
+          <h2 data-t="nav.latest">Latest</h2>
+          <div class="chips" id="chips" role="group" data-t-aria="filter.label" aria-label="Filter by topic"></div>
+        </header>
+        <div class="card-grid" id="latestGrid"></div>
+        <p class="empty" id="emptyState" hidden data-t="empty">No stories match your search.</p>
+      </section>
+    </div>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="wrap newsletter-inner">
+      <div>
+        <h2 data-t="newsletter.title">The Daily Brief</h2>
+        <p data-t="newsletter.text">A morning roundup of the stories that matter, in your inbox.</p>
+      </div>
+      <button type="button" class="btn btn-primary js-subscribe" data-t="subscribe">Subscribe</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <p class="brand">The Daily Ledger</p>
+        <p data-t="footer.blurb">An independent demonstration news homepage built with plain HTML, CSS and JavaScript.</p>
+      </div>
+      <nav aria-label="Follow">
+        <h3 data-t="footer.follow">Follow</h3>
+        <ul>
+          <li><a href="#top">X</a></li>
+          <li><a href="#top">Instagram</a></li>
+          <li><a href="#top">YouTube</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h3 data-t="footer.more">More</h3>
+        <ul>
+          <li><a href="#latest" data-t="nav.latest">Latest</a></li>
+          <li><a href="#world" data-t="cat.world">World</a></li>
+          <li><a href="#technology" data-t="cat.technology">Technology</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p data-t="footer.rights">© 2026 The Daily Ledger. All rights reserved.</p>
+      <p data-t="footer.demo">Demo content only — these stories are fictional.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="articleModal" hidden>
+    <div class="modal-backdrop" data-close="articleModal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close="articleModal" data-t-aria="modal.close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-media"><img id="modalImage" alt=""></div>
+      <div class="modal-body">
+        <span class="badge" id="modalBadge"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="card-meta" id="modalMeta"></p>
+        <div class="modal-text" id="modalBody"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="shareBtn" data-t="modal.share">Share</button>
+          <button type="button" class="btn btn-ghost" id="printBtn" data-t="modal.print">Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="newsletterModal" hidden>
+    <div class="modal-backdrop" data-close="newsletterModal"></div>
+    <div class="modal-panel modal-narrow" role="dialog" aria-modal="true" aria-labelledby="newsletterTitle">
+      <button type="button" class="modal-close" data-close="newsletterModal" data-t-aria="modal.close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="badge" data-t="newsletter.badge">Newsletter</span>
+      <h2 id="newsletterTitle" data-t="newsletter.title">The Daily Brief</h2>
+      <p class="muted" data-t="newsletter.text">A morning roundup of the stories that matter, in your inbox.</p>
+      <form id="newsletterForm" novalidate>
+        <label class="sr-only" for="newsletterEmail" data-t="newsletter.label">Email address</label>
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" data-t-placeholder="newsletter.placeholder" required>
+        <button type="submit" class="btn btn-primary btn-block" data-t="newsletter.button">Subscribe</button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
