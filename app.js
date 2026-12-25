@@ -140,31 +140,52 @@
       '<p class="card-meta"><span>' + escapeHtml(storyText(story, "byline")) + '</span><span>' + escapeHtml(story.time) + '</span></p>';
   }
 
+  function getAllStories() {
+    try {
+      var custom = JSON.parse(localStorage.getItem("ledger.admin_stories") || "[]");
+      return custom.concat(STORIES);
+    } catch (e) {
+      return STORIES;
+    }
+  }
+
+  function getAllBreaking() {
+    try {
+      var custom = JSON.parse(localStorage.getItem("ledger.admin_breaking") || "[]");
+      return custom.concat(BREAKING);
+    } catch (e) {
+      return BREAKING;
+    }
+  }
+
   function renderHero() {
-    var lead = STORIES.find(function (s) { return s.cat === "world"; }) || STORIES[0];
-    var side = STORIES.filter(function (s) { return s.cat === "world"; }).slice(1, 3);
+    var stories = getAllStories();
+    var lead = stories.find(function (s) { return s.cat === "world"; }) || stories[0];
+    var side = stories.filter(function (s) { return s.cat === "world"; }).slice(1, 3);
     if (!lead) return;
     document.getElementById("heroLead").innerHTML = heroLeadMarkup(lead);
     document.getElementById("heroSide").innerHTML = side.map(miniCardMarkup).join("");
   }
 
   function renderCategories() {
+    var stories = getAllStories();
     CATEGORIES.forEach(function (cat) {
       var grid = document.getElementById(cat.id + "Grid");
-      if (grid) grid.innerHTML = STORIES.filter(function (s) { return s.cat === cat.id; }).map(cardMarkup).join("");
+      if (grid) grid.innerHTML = stories.filter(function (s) { return s.cat === cat.id; }).map(cardMarkup).join("");
       var count = document.querySelector('[data-count="' + cat.id + '"]');
-      if (count) count.textContent = String(STORIES.filter(function (s) { return s.cat === cat.id; }).length);
+      if (count) count.textContent = String(stories.filter(function (s) { return s.cat === cat.id; }).length);
     });
   }
 
   function renderChips() {
     var chips = document.getElementById("chips");
     if (!chips) return;
+    var stories = getAllStories();
     var all = { id: "all", label_en: t("chip.all"), label_bn: t("chip.all") };
     var options = [all].concat(CATEGORIES);
     chips.innerHTML = options.map(function (c) {
       var label = lang === "en" ? c.label_en : c.label_bn;
-      var count = c.id === "all" ? STORIES.length : STORIES.filter(function (s) { return s.cat === c.id; }).length;
+      var count = c.id === "all" ? stories.length : stories.filter(function (s) { return s.cat === c.id; }).length;
       return '<button type="button" class="chip' + (chipFilter === c.id ? " is-active" : "") + '" data-filter="' + c.id + '" aria-pressed="' + (chipFilter === c.id) + '">' +
         escapeHtml(label) + ' <span>' + count + '</span></button>';
     }).join("");
@@ -182,7 +203,7 @@
     var grid = document.getElementById("latestGrid");
     if (!grid) return;
     var needle = query.trim().toLowerCase();
-    var items = STORIES.filter(function (s) {
+    var items = getAllStories().filter(function (s) {
       if (chipFilter !== "all" && s.cat !== chipFilter) return false;
       if (!needle) return true;
       var haystack = [storyText(s, "title"), storyText(s, "summary"), storyText(s, "byline")].join(" ").toLowerCase();
@@ -197,7 +218,7 @@
   function renderTicker() {
     var track = document.getElementById("tickTrack");
     if (!track) return;
-    var items = BREAKING.map(function (b) { return lang === "en" ? b.en : b.bn; });
+    var items = getAllBreaking().map(function (b) { return lang === "en" ? b.en : b.bn; });
     track.innerHTML = items.concat(items).map(function (text) {
       return "<span>" + escapeHtml(text) + "</span>";
     }).join("");
@@ -236,7 +257,7 @@
   }
 
   function openArticle(id) {
-    var story = STORIES.find(function (s) { return s.id === id; });
+    var story = getAllStories().find(function (s) { return s.id === id; });
     if (!story) return;
     activeStoryId = id;
     fillStory(story);
